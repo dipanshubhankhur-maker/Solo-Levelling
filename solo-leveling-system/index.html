@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[ SYSTEM ] Jinwoo Sung — Shadow Monarch Desktop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@400;600;700&family=Nunito+Sans:wght@400;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-vignette"></div>
+  <div class="scanlines"></div>
+
+  <!-- Startup Welcome Hologram -->
+  <div id="welcome-overlay" class="welcome-overlay">
+    <div class="holo-frame welcome-box">
+      <div class="holo-bar top"></div>
+      <div class="holo-bar bottom"></div>
+      <div class="alert-pill"><span class="alert-icon">!</span> ALERT</div>
+      <div class="welcome-text">[WELCOME, <span class="player-green">PLAYER.</span>]</div>
+      <p class="welcome-sub">Shadow System v3.0 Desktop Interface Initialized</p>
+    </div>
+  </div>
+
+  <!-- Floating System Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Central System Modal -->
+  <div id="system-modal" class="system-modal hidden" role="dialog" aria-modal="true">
+    <div class="system-modal-backdrop"></div>
+    <div id="system-modal-box" class="holo-frame modal-box">
+      <div class="holo-bar top"></div>
+      <div class="holo-bar bottom"></div>
+      <div class="modal-header">
+        <span class="alert-icon">!</span>
+        <span id="modal-tag">NOTIFICATION</span>
+      </div>
+      <div class="modal-body">
+        <h2 id="modal-title">SYSTEM MESSAGE</h2>
+        <p id="modal-message"></p>
+        <div id="modal-rewards" class="modal-rewards"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="modal-cancel-btn" class="sys-btn secondary hidden">[ CANCEL ]</button>
+        <button id="modal-confirm-btn" class="sys-btn primary">[ ACCEPT ]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop App Shell -->
+  <div class="desktop-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="desktop-sidebar">
+      <div class="sidebar-brand">
+        <span class="pulse-dot"></span>
+        <div>
+          <div class="brand-title">SHADOW SYSTEM</div>
+          <div class="brand-sub">JINWOO SUNG</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button class="nav-item active" data-section="status">
+          <span class="nav-icon">◈</span> Status &amp; Power
+        </button>
+        <button class="nav-item" data-section="quests">
+          <span class="nav-icon">⚔</span> Daily Quests
+        </button>
+        <button class="nav-item" data-section="monarchs">
+          <span class="nav-icon">♛</span> Monarch Raids
+        </button>
+        <button class="nav-item" data-section="suho">
+          <span class="nav-icon">★</span> Suho's Trials
+        </button>
+        <button class="nav-item" data-section="store">
+          <span class="nav-icon">❖</span> System Store
+        </button>
+        <button class="nav-item" data-section="titles">
+          <span class="nav-icon">⚑</span> Titles &amp; Shadows
+        </button>
+        <button class="nav-item" data-section="igris">
+          <span class="nav-icon">🛡</span> Igris Assistant
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="missed-box">
+          <span class="missed-label">PENALTY COUNTER</span>
+          <span id="missed-days-badge" class="missed-val">0 / 3 MISSED DAYS</span>
+        </div>
+        <button id="enable-notif-btn" class="sys-btn small secondary" style="width:100%;">
+          🔔 DESKTOP ALERTS
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="desktop-main">
+      <!-- Top HUD Bar -->
+      <header class="system-window top-hud">
+        <div class="hud-left">
+          <div class="hud-lv" id="header-level">LV. 1</div>
+          <div class="hud-xp-wrap">
+            <div class="xp-header">
+              <span id="header-job">E-Rank Hunter</span>
+              <span id="header-xp-text" class="mono">0 / 150 XP</span>
+            </div>
+            <div class="bar-track">
+              <div id="header-xp-fill" class="bar-fill xp-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-metrics">
+          <div class="metric-pill">
+            <span class="metric-label">TOTAL POWER</span>
+            <span id="header-power" class="metric-value violet">500</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-label">STREAK</span>
+            <span id="header-streak" class="metric-value violet">0 DAYS</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-label">GOLD</span>
+            <span id="header-gold" class="metric-value gold">60 G</span>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="undo-btn" class="sys-btn secondary small" title="Undo (Ctrl+Z)" disabled>↩ UNDO</button>
+          <button id="voice-toggle-btn" class="sys-btn small">🎙️ VOICE: ON</button>
+          <button id="sound-toggle-btn" class="sys-btn small">🔊 SFX: ON</button>
+          <button id="evaluate-day-btn" class="sys-btn danger-outline small">END DAY</button>
+          <button id="reset-status-btn" class="sys-btn danger-outline small">↺ RESET</button>
+        </div>
+      </header>
+
+      <!-- Penalty Warning Banner -->
+      <section id="penalty-banner" class="system-window penalty-banner hidden">
+        <div class="penalty-content">
+          <div class="penalty-title">
+            <span class="alert-icon danger">!</span>
+            <span>PENALTY QUEST: SURVIVE (3 CONSECUTIVE MISSED DAYS)</span>
+          </div>
+          <p id="penalty-desc">You missed 3 consecutive days without completing a quest. Complete the Penalty Task to restore System stability.</p>
+        </div>
+        <button id="clear-penalty-btn" class="sys-btn danger">[ COMPLETE PENALTY: 45M DEEP WORKOUT ]</button>
+      </section>
+
+      <!-- SECTION: STATUS & POWER -->
+      <section id="section-status" class="app-section active">
+        <div class="status-grid-2col">
+          <div class="system-window">
+            <div class="window-header">
+              <span class="window-tag">[ PLAYER STATUS ]</span>
+              <span id="daily-rank-badge" class="rank-badge rank-e">RANK E</span>
+            </div>
+            <div class="identity-grid">
+              <div class="id-row"><span class="id-label">NAME</span><span class="id-value">Jinwoo Sung</span></div>
+              <div class="id-row"><span class="id-label">LEVEL</span><span id="status-level" class="id-value violet">1</span></div>
+              <div class="id-row"><span class="id-label">JOB</span><span id="status-job" class="id-value">E-Rank Hunter</span></div>
+              <div class="id-row"><span class="id-label">TITLE</span><span id="status-title" class="id-value gold">Awakened One</span></div>
+            </div>
+
+            <div class="vitals-section">
+              <div class="vital-item">
+                <div class="vital-label-row"><span>HP</span><span id="hp-text" class="mono">100 / 100</span></div>
+                <div class="bar-track"><div id="hp-fill" class="bar-fill hp-fill" style="width: 100%"></div></div>
+              </div>
+              <div class="vital-item">
+                <div class="vital-label-row"><span>MP</span><span id="mp-text" class="mono">50 / 50</span></div>
+                <div class="bar-track"><div id="mp-fill" class="bar-fill mp-fill" style="width: 100%"></div></div>
+              </div>
+              <div class="vital-item">
+                <div class="vital-label-row"><span>FATIGUE</span><span id="fatigue-text" class="mono">0%</span></div>
+                <div class="bar-track"><div id="fatigue-fill" class="bar-fill fatigue-fill" style="width: 0%"></div></div>
+              </div>
+            </div>
+
+            <div class="stats-header" style="margin-top:16px;">
+              <span class="window-subtag">ATTRIBUTES</span>
+              <span class="stat-points-badge">AVAILABLE PTS: <strong id="stat-points" class="violet">0</strong></span>
+            </div>
+            <div id="stats-grid" class="stats-grid"></div>
+          </div>
+
+          <div class="right-stack">
+            <div class="system-window">
+              <div class="window-header">
+                <span class="window-tag">[ ALLY: CHA HAE-IN ]</span>
+                <span class="rank-badge rank-s">S-RANK</span>
+              </div>
+              <p id="cha-dialogue" class="ally-dialogue">"Sung Jinwoo-ssi, let's clear today's gates together. Stay sharp."</p>
+              <div class="ally-meta">
+                <span class="mono gold">PASSIVE: +15% XP BOOST</span>
+                <button id="cha-spar-btn" class="sys-btn small">SPAR / CHECK-IN</button>
+              </div>
+            </div>
+
+            <div class="system-window">
+              <div class="window-header">
+                <span class="window-tag">[ SYSTEM LOG ]</span>
+                <button id="clear-log-btn" class="text-btn">CLEAR</button>
+              </div>
+              <ul id="system-log-list" class="system-log-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: DAILY QUESTS -->
+      <section id="section-quests" class="app-section">
+        <div class="system-window">
+          <div class="window-header">
+            <div>
+              <span class="window-tag">[ QUEST INFO: DAILY QUEST ]</span>
+              <p class="window-subtitle">Complete at least 1 quest daily to avoid increasing your 3-Day Penalty Counter.</p>
+            </div>
+            <div class="countdown-box">
+              <span class="countdown-label">RESET IN</span>
+              <span id="daily-countdown" class="countdown-time mono">00:00:00</span>
+            </div>
+          </div>
+
+          <div class="quest-progress-bar-wrap">
+            <div class="quest-progress-meta">
+              <span id="quest-progress-label">OBJECTIVES: 0 / 0 COMPLETED</span>
+              <span id="quest-progress-pct" class="mono violet">0%</span>
+            </div>
+            <div class="bar-track"><div id="quest-progress-fill" class="bar-fill violet-fill" style="width: 0%"></div></div>
+          </div>
+
+          <form id="add-quest-form" class="add-quest-form">
+            <input type="text" id="quest-input" class="sys-input" placeholder="Add Daily Quest (e.g., 2h Deep Work, 150 Push-ups)..." maxlength="120" required />
+            <select id="quest-rank" class="sys-select">
+              <option value="E">E-Rank (+20 XP)</option>
+              <option value="D">D-Rank (+35 XP)</option>
+              <option value="C" selected>C-Rank (+55 XP)</option>
+              <option value="B">B-Rank (+90 XP)</option>
+              <option value="A">A-Rank (+140 XP)</option>
+              <option value="S">S-Rank (+220 XP)</option>
+            </select>
+            <select id="quest-category" class="sys-select">
+              <option value="STR">STR</option>
+              <option value="INT">INT</option>
+              <option value="AGI">AGI</option>
+              <option value="VIT">VIT</option>
+              <option value="PER">PER</option>
+            </select>
+            <button type="submit" class="sys-btn primary">[ + ADD QUEST ]</button>
+          </form>
+
+          <div class="quest-toolbar">
+            <div class="filter-tabs">
+              <button class="filter-btn active" data-filter="all">ALL</button>
+              <button class="filter-btn" data-filter="active">INCOMPLETE</button>
+              <button class="filter-btn" data-filter="completed">COMPLETED</button>
+            </div>
+            <div class="toolbar-actions">
+              <button id="claim-daily-btn" class="sys-btn gold-btn hidden">[ CLAIM DAILY REWARD ]</button>
+              <button id="load-jinwoo-preset-btn" class="text-btn">+ HARD WORKOUT PRESET</button>
+            </div>
+          </div>
+
+          <ul id="quest-list" class="quest-list"></ul>
+        </div>
+      </section>
+
+      <!-- SECTION: MONARCH RAIDS -->
+      <section id="section-monarchs" class="app-section">
+        <div class="system-window">
+          <div class="window-header"><span class="window-tag">[ MONARCH RAIDS ]</span></div>
+          <div id="monarch-arena"></div>
+        </div>
+      </section>
+
+      <!-- SECTION: SUNG SUHO'S TEST -->
+      <section id="section-suho" class="app-section">
+        <div class="system-window">
+          <div class="window-header"><span class="window-tag">[ SUNG SUHO'S AWAKENING TRIALS ]</span></div>
+          <div id="suho-panel"></div>
+        </div>
+      </section>
+
+      <!-- SECTION: SYSTEM STORE -->
+      <section id="section-store" class="app-section">
+        <div class="system-window">
+          <div class="window-header"><span class="window-tag">[ SYSTEM STORE ]</span></div>
+          <div class="shop-header">
+            <p class="tab-hint">Buy System Weapons/Elixirs for passive boosts, or create custom real-life rewards.</p>
+            <form id="add-reward-form" class="add-reward-form">
+              <input type="text" id="reward-name-input" class="sys-input small" placeholder="Custom reward (e.g., 1h Gaming)" required />
+              <input type="number" id="reward-cost-input" class="sys-input small cost" placeholder="Gold" min="10" max="9999" value="100" required />
+              <button type="submit" class="sys-btn primary small">[ + ADD REWARD ]</button>
+            </form>
+          </div>
+          <h3 class="store-section-title">SYSTEM ARSENAL &amp; CONSUMABLES</h3>
+          <div id="arsenal-grid" class="rewards-grid"></div>
+          <h3 class="store-section-title" style="margin-top: 16px;">CUSTOM REAL-LIFE REWARDS</h3>
+          <div id="rewards-grid" class="rewards-grid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION: TITLES & SHADOWS -->
+      <section id="section-titles" class="app-section">
+        <div class="system-window">
+          <div class="window-header"><span class="window-tag">[ TITLES &amp; SHADOW ARMY ]</span></div>
+          <p class="tab-hint">Click any unlocked Title to equip it. Defeat Monarchs to extract Shadow Soldiers.</p>
+          <div id="shadows-bar" class="shadows-bar"></div>
+          <div id="titles-grid" class="titles-grid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION: IGRIS ASSISTANT -->
+      <section id="section-igris" class="app-section">
+        <div class="system-window">
+          <div class="window-header">
+            <span class="window-tag">[ SHADOW MARSHAL: IGRIS ASSISTANT ]</span>
+            <span class="rank-badge rank-s">CONNECTED</span>
+          </div>
+          <p class="tab-hint">Local AI &amp; Voice Assistant located at <code>C:\Users\GC\.gemini\antigravity\scratch\igris-assistant</code></p>
+          <div class="igris-grid">
+            <div class="reward-card">
+              <div class="card-title">Igris Core Modules</div>
+              <p class="card-desc"><code>main.py</code> · <code>brain.py</code> · <code>voice.py</code> · <code>actions.py</code> · <code>memory.py</code></p>
+              <button id="launch-igris-btn" class="sys-btn primary">[ ⚔ LAUNCH IGRIS ASSISTANT ]</button>
+            </div>
+            <div class="reward-card">
+              <div class="card-title">Igris Status</div>
+              <p id="igris-status-text" class="card-desc">Ready to launch via local desktop bridge.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
